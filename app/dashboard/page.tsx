@@ -326,11 +326,19 @@ export default function DashboardPage() {
 
             <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-green-700">Prayer Streak</CardTitle>
+                <CardTitle className="text-sm font-medium text-green-700">Total Distance Ran</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-green-900">{mockPrayerStats.streak} days</div>
-                <p className="text-xs text-green-600 mt-1">Keep it going! 🔥</p>
+                <div className="text-2xl font-bold text-green-900">
+                  {loadingActivities ? (
+                    <Loader2 className="h-6 w-6 animate-spin inline" />
+                  ) : (
+                    stravaStats?.totalDistance || mockStravaStats.totalDistance
+                  )} km
+                </div>
+                <p className="text-xs text-green-600 mt-1">
+                  {stravaStats ? "Your total distance" : "Keep running!"}
+                </p>
               </CardContent>
             </Card>
 
